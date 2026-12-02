@@ -8,7 +8,7 @@ const router = Router();
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function createToken(user) {
-  return jwt.sign({ id: user.id, role: user.role }, process.env., { expiresIn: '2h' });
+  return jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '2h' });
 }
 
 // POST /auth/register
